@@ -1,0 +1,42 @@
+package base;
+
+import java.time.Duration;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+
+public class BaseTest { 
+
+    public static WebDriver driver;
+
+    String browser = System.getProperty("browser", "chrome");
+    String url = "https://www.zigwheels.com/";
+
+    public void initialization() {
+
+        switch (browser.toLowerCase()) {
+            case "chrome":
+                driver = new ChromeDriver();
+                break;
+            case "firefox":
+                driver = new FirefoxDriver();
+                break;
+            case "edge":
+                driver = new EdgeDriver();
+                break;
+            default:
+                throw new RuntimeException("Browser not supported: " + browser);
+        }
+
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().window().maximize();
+        driver.get(url);
+    }
+
+    public void exit() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}
